@@ -34,3 +34,8 @@ if [ "$ENV_OS" = Linux ] && have pgrep; then
   unset _xpid _xauth
 fi
 :
+# /usr/games: parity col vecchio .zshenv
+if [ "$ENV_OS" = Linux ] && [ -d /usr/games ]; then
+  case ":$PATH:" in *":/usr/games:"*) ;; *) PATH="$PATH:/usr/games"; export PATH ;; esac
+fi
+:
