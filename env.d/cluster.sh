@@ -1,11 +1,10 @@
-# ~/.env.d/cluster.sh — i 3 nodi come una macchina. POSIX.
 : "${CLUSTER_NODES:=$AIR_HOST $MACPRO_HOST $PIZERO_HOST}"
 : "${CLUSTER_HUB:=$MACPRO_HOST}"
 : "${CLUSTER_SELF:=}"
 export CLUSTER_NODES CLUSTER_HUB CLUSTER_SELF
 _cluster_ssh() { ssh -o ConnectTimeout=3 -o BatchMode=yes "$@"; }
 _cluster_info() {
-  '. "$HOME/.env.posix"; printf "%-11s %-7s %-8s %s cpu" "$NODE_ROLE" "$ENV_OS" "$ENV_ARCH" "$ENV_CPUS"'
+  printf '%s' '. "$HOME/.env.posix"; printf "%-11s %-7s %-8s %s cpu" "$NODE_ROLE" "$ENV_OS" "$ENV_ARCH" "$ENV_CPUS"'
 }
 cluster() {
   _c=${1:-status}; [ $# -gt 0 ] && shift
