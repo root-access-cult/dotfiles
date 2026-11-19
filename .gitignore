@@ -1,3 +1,4 @@
 .env.local
 *.pre-dotfiles-*
 .DS_Store
+.DS_Store
