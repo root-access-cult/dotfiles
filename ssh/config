@@ -1,0 +1,8 @@
+# ~/dotfiles/ssh/config — entry point SSH condiviso (generato da env + override locali)
+Include config.env.generated
+Include config.local
+
+Host *
+    IPQoS none
+    ServerAliveInterval 15
+    ServerAliveCountMax 3
