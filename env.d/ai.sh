@@ -1,11 +1,12 @@
 # ============================================================
 # env.d/ai.sh
 # Configurazione per AI locale (llama.cpp / llama-server).
-# POSIX sh — niente bashismi.
+# POSIX sh + zsh-safe: nessun glob non quotato.
 # ============================================================
 
 # --- Binario llama-server: auto-detect se non impostato ---
 if [ -z "${LLAMA_BIN:-}" ] || [ ! -x "${LLAMA_BIN:-/nonexistent}" ]; then
+    LLAMA_BIN=""
     for _p in \
         "$HOME/workspace/forge/x86_64/llama.cpp/build/bin/llama-server" \
         "$HOME/workspace/forge/x86_64/llama.cpp/bin/llama-server" \
@@ -15,7 +16,7 @@ if [ -z "${LLAMA_BIN:-}" ] || [ ! -x "${LLAMA_BIN:-/nonexistent}" ]; then
         "/usr/local/bin/llama-server" \
         "/usr/bin/llama-server"
     do
-        if [ -x "$_p" ]; then LLAMA_BIN="$_p"; break; fi
+        [ -x "$_p" ] && { LLAMA_BIN="$_p"; break; }
     done
     unset _p
 fi
@@ -24,23 +25,25 @@ export LLAMA_BIN
 
 # --- Modello GGUF: auto-detect se non impostato ---
 if [ -z "${LLAMA_MODEL_PATH:-}" ] || [ ! -f "${LLAMA_MODEL_PATH:-/nonexistent}" ]; then
-    # 1. pattern diretto (models/*.gguf, HF cache snapshots/*.gguf)
-    for _p in \
-        "$HOME/models"/*.gguf \
-        "$HOME/models"/*/*.gguf \
-        "$HOME/models"/*/snapshots/*/*.gguf \
-        "$HOME/models"/*/*/snapshots/*/*.gguf \
-        "$HOME/workspace/forge/x86_64/llama.cpp/models"/*.gguf \
-        "$HOME/workspace/forge/llama.cpp/models"/*.gguf
+    LLAMA_MODEL_PATH=""
+    # 1. find mirato su directory note
+    for _dir in \
+        "$HOME/models" \
+        "$HOME/workspace/forge/x86_64/llama.cpp/models" \
+        "$HOME/workspace/forge/llama.cpp/models"
     do
-        if [ -f "$_p" ]; then LLAMA_MODEL_PATH="$_p"; break; fi
+        [ -d "$_dir" ] || continue
+        _hit=$(find "$_dir" -maxdepth 4 -name '*.gguf' -type f 2>/dev/null | head -1)
+        if [ -n "$_hit" ]; then
+            LLAMA_MODEL_PATH="$_hit"
+            break
+        fi
     done
-    # 2. fallback: find su $HOME, primo .gguf (lento ma definitivo)
-    if [ -z "${LLAMA_MODEL_PATH:-}" ] && command -v find >/dev/null 2>&1; then
-        LLAMA_MODEL_PATH=$(find "$HOME" -maxdepth 8 -name '*.gguf' -type f \
-                            2>/dev/null | head -1)
+    unset _dir _hit
+    # 2. fallback: find completo su $HOME (lento, ultima spiaggia)
+    if [ -z "$LLAMA_MODEL_PATH" ] && command -v find >/dev/null 2>&1; then
+        LLAMA_MODEL_PATH=$(find "$HOME" -maxdepth 8 -name '*.gguf' -type f 2>/dev/null | head -1)
     fi
-    unset _p
 fi
 export LLAMA_MODEL_PATH
 
@@ -58,7 +61,7 @@ export LLAMA_NGL
 : "${LLAMA_CTX:=32768}"
 export LLAMA_CTX
 
-# --- Default client ---
+# --- Default client (ask.py etc.) ---
 : "${LLAMA_TEMPERATURE:=0.2}"
 export LLAMA_TEMPERATURE
 : "${LLAMA_MAX_TOKENS:=2048}"
