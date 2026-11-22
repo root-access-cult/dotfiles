@@ -1,3 +1,4 @@
+command -v dircolors >/dev/null 2>&1 && eval "$(dircolors -b)"
 # ZSHRC UNIFICATO v9 — solo interattivo; l'env arriva da .zshenv
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
 setopt EXTENDED_GLOB NO_CASE_GLOB CORRECT INTERACTIVE_COMMENTS PROMPT_SUBST

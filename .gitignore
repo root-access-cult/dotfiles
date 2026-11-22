@@ -2,3 +2,5 @@
 *.pre-dotfiles-*
 .DS_Store
 .DS_Store
+*.bak
+*.bak*

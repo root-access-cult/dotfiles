@@ -6,6 +6,10 @@ if [ -d "$HOME/.local/bin" ]; then
   esac
 fi
 
-if [ -f "$HOME/forge/lib/sh/forge.sh" ]; then
-  . "$HOME/forge/lib/sh/forge.sh"
+if [ -f "$HOME/workspace/forge/etc/settings.conf" ]; then
+  . "$HOME/workspace/forge/etc/settings.conf"
+fi
+
+if [ -f "$HOME/workspace/forge/lib/sh/forge.sh" ]; then
+  . "$HOME/workspace/forge/lib/sh/forge.sh"
 fi
