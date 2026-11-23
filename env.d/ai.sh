@@ -68,3 +68,24 @@ export LLAMA_TEMPERATURE
 export LLAMA_MAX_TOKENS
 : "${LLAMA_SYSTEM_PROMPT:=Sei un assistente tecnico esperto di sistemi Linux e sviluppo software. Rispondi in italiano, in modo conciso e concreto. Se il contesto non basta, dillo esplicitamente invece di inventare. Quando citi un file, usa il path completo tra backtick.}"
 export LLAMA_SYSTEM_PROMPT
+
+# --- LD_LIBRARY_PATH: libllama*.so / libggml*.so vivono accanto a llama-server ---
+if [ -n "${LLAMA_BIN:-}" ] && [ -x "$LLAMA_BIN" ]; then
+    _llama_dir=$(dirname "$LLAMA_BIN")
+    case ":${LD_LIBRARY_PATH:-}:" in
+        *":$_llama_dir:"*) : ;;
+        *) LD_LIBRARY_PATH="$_llama_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+    esac
+    export LD_LIBRARY_PATH
+    unset _llama_dir
+fi
+
+# --- CPU tuning defaults (sovrascrivibili in env.local) ---
+: "${LLAMA_THREADS:=4}"
+: "${LLAMA_BATCH:=512}"
+: "${LLAMA_UBATCH:=512}"
+: "${LLAMA_FLASH_ATTN:=off}"
+: "${LLAMA_EXTRA_ARGS:=}"
+
+# --- KV cache quantization (opzionale, off di default per compatibilità) ---
+: "${LLAMA_KV_QUANT:=}"
