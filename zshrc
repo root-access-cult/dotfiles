@@ -118,16 +118,17 @@ function _cpu_temp() {
 
 function _battery() {
   [[ "$OSTYPE" == darwin* ]] || return
-  local b pctn src col
-  b=$(pmset -g batt 2>/dev/null | awk -F'; ' '/InternalBattery/ {print $2, $3}' | head -1)
-  [[ -z "$b" ]] && return
-  pctn=${b%% *}; pctn=${pctn%\%}; src=${b#* }; col="green"
-  (( pctn < 50 )) && col="yellow"
-  (( pctn < 25 )) && col="red"
-  case "$src" in
-    *charging*|*AC*) echo " %F{yellow}⚡${pctn}%%%f" ;;
-    *)               echo " %F{$col}▐${pctn}%%%f" ;;
-  esac
+  local out pct col
+  out=$(pmset -g batt 2>/dev/null) || return
+  pct=$(print -r -- "$out" | grep -Eo '[0-9]+%' | head -1)
+  [[ -z "$pct" ]] && return
+  pct=${pct%\%}
+  col="green"; (( pct < 50 )) && col="yellow"; (( pct < 25 )) && col="red"
+  if print -r -- "$out" | grep -q "AC Power"; then
+    echo " %F{yellow}⚡${pct}%%%f"
+  else
+    echo " %F{$col}▐${pct}%%%f"
+  fi
 }
 
 function _venv_info() {
