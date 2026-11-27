@@ -159,11 +159,6 @@ function _stop_timer() {
   fi
 }
 
-# ── 9. Exit status ──────────────────────────────────────────────────
-function _exit_status() {
-  [[ $? -ne 0 ]] && echo " %F{${C_ERR}}✖ $?%f"
-}
-
 # ── 10. Command not found handler ───────────────────────────────────
 command_not_found_handler() {
   print -P "%F{red}✗ comando non trovato:%f $1"
@@ -201,7 +196,7 @@ function _build_prompt() {
   [[ $jcount -gt 0 ]] && jobs_ind=" %F{${C_INFO}}⚙ ${jcount}%f"
 
   # Costruisci
-  PROMPT="%F{cyan}╭─[${seg_time}]─[${seg_user} ${seg_role}]─${seg_path}\$(_git_info)\$(_venv_info)\$(_exit_status)${ssh_ind}${jobs_ind}${nl}%F{cyan}╰─%F{${HOST_COLOR}}❯%f "
+  PROMPT="%F{cyan}╭─[${seg_time}]─[${seg_user} ${seg_role}]─${seg_path}\$(_git_info)\$(_venv_info)%(?.. %F{red}✖ %?%f)${ssh_ind}${jobs_ind}${nl}%F{cyan}╰─%F{${HOST_COLOR}}❯%f "
 
   # RPROMPT: system info + timer
   local rinfo=""
