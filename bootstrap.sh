@@ -17,3 +17,6 @@ if [ ! -f "$HOME/.env.local" ]; then
   printf 'creato ~/.env.local minimale (esegui ./setup-node.sh)\n'
 fi
 printf '\nFatto. Nuova shell: exec zsh -l\n'
+mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
+link ssh/config .ssh/config
+[ -f "$HOME/.ssh/config.local" ] || { : > "$HOME/.ssh/config.local"; chmod 600 "$HOME/.ssh/config.local"; }
