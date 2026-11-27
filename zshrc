@@ -109,34 +109,29 @@ function _sys_load() {
 }
 
 function _cpu_temp() {
-  # Solo su compute Linux con thermal zone
   if [[ "$NODE_ROLE" == "compute" && -r /sys/class/thermal/thermal_zone0/temp ]]; then
     local t=$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 ))
     local col="yellow"; (( t > 75 )) && col="red"
-    printf ' %F{%s}🌡%d°%f' "$col" "$t"
+    echo " %F{$col}🌡${t}°%f"
   fi
 }
 
 function _battery() {
   [[ "$OSTYPE" == darwin* ]] || return
-  local b
+  local b pctn src col
   b=$(pmset -g batt 2>/dev/null | awk -F'; ' '/InternalBattery/ {print $2, $3}' | head -1)
   [[ -z "$b" ]] && return
-  local pct=${b%% *}
-  local src=${b#* }
-  local col="green"
-  (( ${pct%\%} < 50 )) && col="yellow"
-  (( ${pct%\%} < 25 )) && col="red"
+  pctn=${b%% *}; pctn=${pctn%\%}; src=${b#* }; col="green"
+  (( pctn < 50 )) && col="yellow"
+  (( pctn < 25 )) && col="red"
   case "$src" in
-    *charging*|*AC*) printf ' %F{yellow}⚡%s%%%f' "$pct" ;;
-    *)               printf ' %F{%s}▐%s%%%f' "$col" "$pct" ;;
+    *charging*|*AC*) echo " %F{yellow}⚡${pctn}%%%f" ;;
+    *)               echo " %F{$col}▐${pctn}%%%f" ;;
   esac
 }
 
 function _venv_info() {
-  if [[ -n "$VIRTUAL_ENV" ]]; then
-    printf ' %F{cyan}⬡ %s%f' "${VIRTUAL_ENV:t}"
-  fi
+  [[ -n "$VIRTUAL_ENV" ]] && echo " %F{cyan}⬡ ${VIRTUAL_ENV:t}%f"
 }
 
 # ── 8. Timer e durata comandi ───────────────────────────────────────
