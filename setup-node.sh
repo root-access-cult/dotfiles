@@ -24,8 +24,13 @@ printf '\n~/.env.local:\n'; cat "$HOME/.env.local"; printf '\n'
 "$REPO/bootstrap.sh"
 
 # Inizializzazione rete e SSH sul nodo (eseguita durante il setup del nodo)
+
+set +e
 [ -f "$HOME/.env.posix" ] && . "$HOME/.env.posix"
 [ -f "$HOME/dotfiles/env.d/ssh.sh" ] && . "$HOME/dotfiles/env.d/ssh.sh"
 [ -f "$HOME/dotfiles/env.d/net.sh" ] && . "$HOME/dotfiles/env.d/net.sh"
+set -e
+
 command -v net_discover_env >/dev/null 2>&1 && net_discover_env
 command -v ssh_sync_env >/dev/null 2>&1 && ssh_sync_env
+

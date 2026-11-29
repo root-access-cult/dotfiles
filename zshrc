@@ -274,3 +274,4 @@ bindkey '^[[3~' delete-char
 # ── 16. Overrides locali ────────────────────────────────────────────
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 :
+export PATH="$HOME/.local/bin:$PATH"

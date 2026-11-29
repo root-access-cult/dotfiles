@@ -10,7 +10,7 @@ link() {
   ln -s "$src" "$dst"; printf 'link   %s\n' "$2"
 }
 link env.posix .env.posix; link env.nodes .env.nodes; link env.d .env.d
-link zshrc .zshrc; link zshenv .zshenv; link profile .profile
+link zshrc .zshrc; link zshenv .zshenv; link zprofile .zprofile; link profile .profile
 link gaming.env.compat .gaming.env
 if [ ! -f "$HOME/.env.local" ]; then
   printf 'NODE_ROLE=workstation\nENV_MODULES="cluster"\nCLUSTER_SELF=\n' > "$HOME/.env.local"
