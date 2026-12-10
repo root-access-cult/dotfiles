@@ -1,7 +1,6 @@
 .env.local
 .env.nodes
-config.env.generated
-config.local
+.ssh/config.env.generated
 *.pre-dotfiles-*
 .DS_Store
 *.bak
