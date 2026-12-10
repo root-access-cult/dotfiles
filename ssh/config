@@ -1,4 +1,4 @@
-# ~/dotfiles/ssh/config — entry point SSH condiviso (generato da env + override locali)
+# ~/dotfiles/ssh/config — git@github.com:root-access-cult/quantum_computing.git
 Include config.env.generated
 Include config.local
 

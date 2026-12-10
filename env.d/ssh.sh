@@ -11,7 +11,7 @@ ssh_sync_env() {
       "${MACPRO_HOST:-macpro}" "${MACPRO_IP:-10.200.0.2}" "${MACPRO_SSH_USER:-player}"
     printf '  IdentityFile %s\n  ServerAliveInterval 60\n  ServerAliveCountMax 3\n  StrictHostKeyChecking accept-new\n\n' "$_id"
     printf 'Host %s\n  HostName %s\n  User %s\n' \
-      "${PIZERO_HOST:-pizero}" "${PIZERO_IP:-10.200.0.3}" "${PIZERO_SSH_USER:-root}"
+      "${PIZERO_HOST:-pizero}" "${PIZERO_IP:-10.200.0.4}" "${PIZERO_SSH_USER:-root}"
     printf '  IdentityFile %s\n  ServerAliveInterval 60\n  ServerAliveCountMax 3\n  StrictHostKeyChecking accept-new\n\n' "$_id"
     printf 'Host %s\n  HostName %s\n  User %s\n' \
       "${AIR_HOST:-air}" "${AIR_IP:-10.200.0.1}" "${AIR_SSH_USER:-nicoladeblasio}"

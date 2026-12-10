@@ -6,3 +6,9 @@ if [[ "$ENV_OS" == "Darwin" ]]; then
   unset _d
 fi
 
+
+if [ "$(uname -s)" = "Darwin" ]; then
+case ":${PATH:-}:" in *":/opt/pkg/bin:"*) ;; *) PATH="/opt/pkg/bin:${PATH:-}" ;; esac
+case ":${PATH:-}:" in *":/opt/pkg/sbin:"*) ;; *) PATH="/opt/pkg/sbin:${PATH:-}" ;; esac
+export PATH
+fi
