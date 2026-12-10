@@ -12,3 +12,8 @@ case ":${PATH:-}:" in *":/opt/pkg/bin:"*) ;; *) PATH="/opt/pkg/bin:${PATH:-}" ;;
 case ":${PATH:-}:" in *":/opt/pkg/sbin:"*) ;; *) PATH="/opt/pkg/sbin:${PATH:-}" ;; esac
 export PATH
 fi
+
+if [ "$(uname -s)" = "Darwin" ]; then
+PATH="/opt/pkg/sbin:/opt/pkg/bin:${PATH:-}"
+export PATH
+fi

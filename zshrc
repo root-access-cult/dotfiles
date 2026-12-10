@@ -275,3 +275,8 @@ bindkey '^[[3~' delete-char
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 :
 export PATH="$HOME/.local/bin:$PATH"
+
+if [ "$(uname -s)" = "Darwin" ]; then
+PATH="/opt/pkg/sbin:/opt/pkg/bin:${PATH:-}"
+export PATH
+fi
