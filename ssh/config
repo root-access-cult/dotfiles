@@ -1,4 +1,4 @@
-# ~/dotfiles/ssh/config — git@github.com:root-access-cult/quantum_computing.git
+# ssh/config — portable defaults
 Include config.env.generated
 Include config.local
 

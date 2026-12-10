@@ -1,3 +1,7 @@
-Ordine di riavvio: prima pizero (10.200.0.4), poi macpro (10.200.0.2), così AdGuardHome e unbound sono già pronti quando br0 e nftables tornano operativi.
-AdGuardHome.yaml: mantieni solo IPv4 in bootstrap_dns (1.0.0.1, 1.1.1.1) ed evita di lasciare file .bak nella directory /opt/AdGuardHome.
-NetworkManager: prima di toccare connessioni su macpro, controlla sempre nmcli connection show per non lasciare profili doppi o scollegati (DEVICE: —)
+Configurazione: `./bootstrap.sh` installa solo i link e non determina hostname, IP o utenti remoti. Dopo il bootstrap, esegui `./setup-node.sh`: i valori specifici dell'installazione vengono richiesti interattivamente e salvati in `~/.env.local`, escluso da Git. I campi non applicabili possono restare vuoti; riesegui lo script per aggiornarli.
+
+Gli script POSIX con shebang `#!/bin/sh` sono scritti per sintassi POSIX; `zshrc` e `zprofile` sono invece configurazioni specifiche di zsh. I comandi di rete e sistema (SSH, nftables, NetworkManager, DNS) sono opzionali e dipendono dai programmi/servizi installati sul sistema.
+
+Per gli snapshot configura inoltre `ADGUARD_CONFIG` durante `setup-node.sh`. Per i test DNS, esporta `DNS_TEST_IP` prima di eseguire `verify-reboot.sh`.
+
+Prima di modificare connessioni NetworkManager, controlla `nmcli connection show` e verifica eventuali profili duplicati o scollegati.
