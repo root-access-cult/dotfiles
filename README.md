@@ -1,5 +1,7 @@
-Ordine di riavvio: configura i valori locali del cluster con `PIZERO_HOST`, `PIZERO_IP`, `MACPRO_HOST` e `MACPRO_IP` in `~/.env.local` o `~/.env.nodes`, quindi riavvia prima il nodo DNS/proxy e poi il nodo gateway. Mantieni AdGuardHome e unbound coerenti con la configurazione locale.
+Configurazione: `./bootstrap.sh` installa solo i link e non determina hostname, IP o utenti remoti. Dopo il bootstrap, esegui `./setup-node.sh`: i valori specifici dell'installazione vengono richiesti interattivamente e salvati in `~/.env.local`, escluso da Git. I campi non applicabili possono restare vuoti; riesegui lo script per aggiornarli.
 
-AdGuardHome: configura `bootstrap_dns` in base agli upstream DNS scelti per l'ambiente e evita file `.bak` nella directory di AdGuardHome.
+Gli script POSIX con shebang `#!/bin/sh` sono scritti per sintassi POSIX; `zshrc` e `zprofile` sono invece configurazioni specifiche di zsh. I comandi di rete e sistema (SSH, nftables, NetworkManager, DNS) sono opzionali e dipendono dai programmi/servizi installati sul sistema.
 
-NetworkManager: prima di modificare le connessioni, esegui `nmcli connection show` e verifica profili duplicati o scollegati.
+Per gli snapshot configura inoltre `ADGUARD_CONFIG` durante `setup-node.sh`. Per i test DNS, esporta `DNS_TEST_IP` prima di eseguire `verify-reboot.sh`.
+
+Prima di modificare connessioni NetworkManager, controlla `nmcli connection show` e verifica eventuali profili duplicati o scollegati.
