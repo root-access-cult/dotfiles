@@ -1,5 +1,10 @@
 # ~/.env.d/ssh.sh — peer aliases configured in SSH_PEERS=name=host,user
 ssh_sync_env() {
+  if [ -n "${ZSH_VERSION:-}" ]; then
+    emulate -L sh
+    setopt local_options sh_word_split
+  fi
+
   dir=$HOME/.ssh
   generated=$dir/config.env.generated
   identity=${SSH_IDENTITY_FILE:-$dir/id_ed25519}
