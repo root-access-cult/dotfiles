@@ -1,4 +1,4 @@
-# ~/.zprofile — zsh login-shell path setup; optional user directories only.
+# ~/.zprofile — zsh login-shell setup using user directories
 for _d in "$HOME/programs/forge" "$HOME/programs" "$HOME/.scripts" "$HOME/scripts" "$HOME/.local/bin"; do
   if [[ -d "$_d" ]]; then
     path=("$_d" ${path:#$_d})

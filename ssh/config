@@ -1,4 +1,4 @@
-# ssh/config — portable defaults
+# ~/dotfiles/ssh/config — no personal or machine-specific hosts
 Include config.env.generated
 Include config.local
 
