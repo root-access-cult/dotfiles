@@ -70,7 +70,3 @@ command -v dash >/dev/null 2>&1 && dash -n env.posix env.nodes env.d/*.sh tests/
 
 * Verifica con `sh -n` e `dash -n` ogni modifica a `env.posix` o ai moduli in `env.d/` per prevenire bug legati a word splitting, variabili non quotate o costrutti shell-specifici.
 * Controlla `git status --short` e `git diff` prima di ogni commit per mantenere il repository pulito e riutilizzabile su nuovi nodi.
-
-### Verifica rapida
-
-* Controlla con `git status --short` in `~/dotfiles` che `README.md` sia posizionato alla radice del repository e che i nomi dei moduli/script coincidano esattamente con quelli presenti nella tua directory `env.d/` e nella root.
